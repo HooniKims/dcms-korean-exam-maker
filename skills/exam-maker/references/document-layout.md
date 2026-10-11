@@ -4,6 +4,8 @@ Read this reference when producing, repairing, or reviewing an editable exam doc
 
 Use the current profile from [subject-adaptation.md](subject-adaptation.md) for subject notation and answer space. Reusing a school's form does not carry over Korean-only paragraph labels, fixed Korean instructions or a five-choice requirement. Preserve equations, chemical formulas, foreign-language text, code indentation, maps and scores as appropriate; structural checks do not replace content and native visual verification of those elements.
 
+For every subject, apply [vertical-spacing.md](vertical-spacing.md) when setting or reviewing vertical spacing. Separate material-block line spacing from item gaps, choice spacing, border padding and page margins. Use the latest confirmed block-specific settings and native measurements; the observed 185%/200% Korean passages do not establish universal values for other subjects or objects. Avoid a cramped text block followed by an oversized gap before its question.
+
 On Windows with Hancom, follow [native Computer Use editing](windows-hancom-computer-use.md) immediately. The earlier Mac deferral is not a Windows restriction. Use the existing real sample for a full exam test when asked; native save/reopen and all-page print checks are required. Preparing content through file tools is allowed, but opening a generated file alone is not evidence that direct in-app editing works.
 
 ## Supplied Deungchon HWPX form
@@ -51,7 +53,7 @@ If a fixed page frame is mandatory, pack complete item blocks by measured height
 
 - Use the official form's Korean font when available. Otherwise use a Korean font that is installed in both editing environments and disclose the choice.
 - Body size: the active school profile first (Korean user setting: 한양신명조 11 pt stems, 10 pt long passages; training-sheet general rule without that override: 신명조 11 pt); otherwise the official form; about 9 pt only as a generic fallback.
-- Default line spacing: Hancom HWP 160% or the closest interoperable DOCX value.
+- Default line spacing without a more specific setting: Hancom HWP 160% or the closest interoperable DOCX value. Preserve confirmed block-specific overrides using [vertical-spacing.md](vertical-spacing.md); never normalize the whole document to 160% during reflow.
 - For OOXML with automatic line spacing, 160% corresponds to `w:line="384"` with `w:lineRule="auto"`, because one line is 240 units.
 - Apply font, size, line spacing, indentation, and paragraph spacing directly to the content. Do not rely only on named Word styles when the text will be pasted into HWPX.
 - Keep `(가)`, `(나)`, `(다)` passage paragraphs consecutive with no blank paragraph between them. Line spacing may still be 160%.
@@ -72,7 +74,7 @@ Hancom's official help describes `Keep source formatting` as retaining source st
 Render the entire DOCX to PDF and inspect every page.
 
 - Intermediate pages should normally use most of both columns. If a large lower region in both columns is empty while later content exists, reflow the content.
-- Without a specific fill requirement, some final-page space is legitimate. This teacher explicitly requires every page, including the final page, to reach the lower body area: apply the continuation/bottom-space reference, distribute item-group spacing, and extend a real writing area when needed. Never stretch choice spacing. Move short passage openings with their guide to the next page.
+- Without a specific fill requirement, some final-page space is legitimate. This teacher explicitly requires every page, including the final page, to reach the lower body area: apply the vertical-spacing and continuation/bottom-space references, preserve readable material blocks, distribute remaining item-group spacing, and extend a real writing area when needed. Inspect gaps inside each column as well as its bottom. Never stretch choice spacing. Move short passage openings with their guide to the next page.
 - Do not leave a stem at the bottom with all choices in the next column.
 - Avoid breaking a small table, figure, `<보기>`, or answer box from the item it supports.
 - Check that wider line spacing did not create a nearly empty extra page.

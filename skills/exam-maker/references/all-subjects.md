@@ -2,8 +2,8 @@
 document_type: exam_authoring_master_prompt
 scope: all_school_subjects
 status: official
-version: 1.9.1
-updated: 2026-10-06
+version: 1.10.10
+updated: 2026-10-12
 primary_audience: AI
 teacher_review_format: conversation_or_DOCX
 final_editable_format: DOCX
@@ -18,6 +18,8 @@ final_submission_format: HWPX
 등촌중학교 원안지 작업은 [원안지 보존 기준](deungchon-original-form.md)이 일반 양식 예시보다 우선한다. 이 학교의 본문2단을 임의로1단/혼합단 또는 반복 머리말 구조로 바꾸지 않는다.
 
 학교 연수자료를 적용하는 작업은 먼저 [학교 출제연수 지침](school-training-2026.md)의 적용 범위와 원본 대조 예시를 확인한다.
+
+모든 과목의 편집에서 [본문·자료 상하 간격 기준](vertical-spacing.md)을 적용한다. 연속 텍스트의 줄간격과 문항 사이 간격을 함께 맞추고, 표·수식·도형·코드의 자체 구조 및 선택지 간격은 구분하여 보존한다. 국어 최종본에서 확인한 185%·200%를 타 과목의 고정 기본값으로 복제하지 않는다.
 
 ## 0. 문서 지위와 실행 계약
 
