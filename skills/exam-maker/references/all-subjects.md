@@ -2,7 +2,7 @@
 document_type: exam_authoring_master_prompt
 scope: all_school_subjects
 status: official
-version: 1.10.10
+version: 1.10.11
 updated: 2026-10-12
 primary_audience: AI
 teacher_review_format: conversation_or_DOCX

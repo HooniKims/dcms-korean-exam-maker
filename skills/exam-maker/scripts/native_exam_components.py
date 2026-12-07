@@ -89,6 +89,12 @@ class Components:
         cells=tbl.findall('./hp:tr/hp:tc',NS)
         cell=cells[-1] if kind=='example' else cells[0]
         sub=cell.find('hp:subList',NS)
+        if kind == 'example':
+            # Use the imported body style so the label follows its destination font ID.
+            body_style = sub.find('hp:p/hp:run', NS).get('charPrIDRef')
+            title_cell = cells[1]
+            for run in title_cell.iter(HP + 'run'):
+                run.set('charPrIDRef', body_style)
         label=deepcopy(sub[0]) if kind=='condition' else None
         prototypes=[deepcopy(p) for p in (list(sub)[1:] if kind=='condition' else list(sub))]
         for p in list(sub):sub.remove(p)

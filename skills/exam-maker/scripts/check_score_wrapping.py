@@ -26,6 +26,10 @@ def native_text(p):
 def paragraph_errors(p, separate=False):
     text=native_text(p);matches=list(re.finditer(r'\(\d+점\)',text));errors=[]
     if len(matches)!=1:return ['Expected exactly one complete score token']
+    if not separate:
+        before=text[:matches[0].start()]
+        if not before.endswith(' ') or len(before)<2 or before[-2].isspace():
+            errors.append('Inline score must have exactly one ordinary preceding space')
     lines=p.findall('./hp:linesegarray/hp:lineseg',NS)
     if not lines:return ['Native line layout missing; save in Hancom first']
     starts=[int(x.get('textpos')) for x in lines];m=matches[0]

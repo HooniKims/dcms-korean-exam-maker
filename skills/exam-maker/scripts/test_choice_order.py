@@ -20,6 +20,14 @@ class ChoiceOrderTests(unittest.TestCase):
         self.assertFalse(one_hangul_tail('.'))
         self.assertEqual(utf16_tail('① 😀 한다.',6),'다.')
 
+    def test_native_tab_preserves_manifest_space_and_hancom_offset(self):
+        from xml.etree import ElementTree as ET
+        from check_choice_order import choice_text
+        p = ET.fromstring('<p xmlns:h="http://www.hancom.co.kr/hwpml/2011/paragraph"><h:run><h:t>①<h:tab/>어근이다.</h:t></h:run></p>')
+        visible, positions = choice_text(p)
+        self.assertEqual(visible, '① 어근이다.')
+        self.assertEqual(utf16_tail(positions, 11), '이다.')
+
     def test_native_missing_cache_orphan_and_stale_text(self):
         text='① 알아본다.'
         manifest={'blocks':[{'paras':[{'paragraph_id':'1','role':'choice','text':text}]}]}

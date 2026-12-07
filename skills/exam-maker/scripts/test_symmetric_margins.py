@@ -43,6 +43,15 @@ class SymmetricMarginsTests(unittest.TestCase):
         p.find('.//hp:default/hh:margin/hc:left', NS).set('value', '425')
         self.assertTrue(style_errors(p, 'passage'))
 
+    def test_registered_hanging_indent_preserves_symmetric_box(self):
+        p = style()
+        for i in p.findall('.//hc:intent', NS):
+            i.set('value', '-2500')
+        self.assertEqual(style_errors(p, 'passage', 2500), [])
+        self.assertTrue(style_errors(p, 'passage'))
+        self.assertTrue(style_errors(p, 'passage', 2400))
+        self.assertTrue(style_errors(p, 'rule', 2500))
+
     def test_ignore_margin_and_first_line_indent_fail(self):
         p = style()
         p.find('hh:border', NS).set('ignoreMargin', '0')

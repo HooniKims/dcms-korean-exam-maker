@@ -14,7 +14,9 @@ NS = {'hp': 'http://www.hancom.co.kr/hwpml/2011/paragraph',
       'hc': 'http://www.hancom.co.kr/hwpml/2011/core'}
 
 
-def style_errors(style, kind):
+def style_errors(style, kind, hanging_indent=0):
+    if type(hanging_indent) is not int or hanging_indent < 0 or (hanging_indent and kind != 'passage'):
+        return ['Invalid passage hanging indent']
     errors = []
     margins = style.findall('.//hh:margin', NS)
     if not margins:
@@ -38,8 +40,9 @@ def style_errors(style, kind):
                 row = [None if value is None else value / 2 for value in row]
         values.append(row)
         left, right, intent = row
-        if left != right or intent != 0:
-            errors.append('Horizontal margins must match with zero first-line indent')
+        if left != right or intent != -hanging_indent:
+            errors.append('Horizontal margins must match the registered hanging indent' if hanging_indent
+                          else 'Horizontal margins must match with zero first-line indent')
     if any(row != values[0] for row in values[1:]):
         errors.append('Case/default horizontal margins differ')
     if kind == 'rule':
@@ -86,7 +89,8 @@ def check(hwpx, manifest):
             if kind:
                 checked[kind] += 1
                 style = styles.get(p.get('paraPrIDRef'))
-                found = ['Missing paragraph style'] if style is None else style_errors(style, kind)
+                found = ['Missing paragraph style'] if style is None else style_errors(
+                    style, kind, item.get('passage_hanging_indent', 0))
                 errors.extend(pid + ': ' + error for error in found)
     return {'status': 'FAIL' if errors else 'PASS', 'checked': checked,
             'native_visual_check_required': True, 'errors': errors}

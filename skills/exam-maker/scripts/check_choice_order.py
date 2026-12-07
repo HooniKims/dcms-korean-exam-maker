@@ -37,6 +37,24 @@ def check_data(data):
     if max(distribution)-min(distribution)>1:errors.append('Answer positions differ by more than one item')
     return {'status':'FAIL' if errors else 'PASS','errors':errors,'counts':dict(counts)}
 
+def choice_text(paragraph):
+    """Return printed text and the UTF-16 coordinate string used by Hancom lineseg."""
+    visible, positions = [], []
+    for text in paragraph.findall('./hp:run/hp:t', NS):
+        visible.append(text.text or '')
+        positions.append(text.text or '')
+        for child in text:
+            if child.tag == '{'+NS['hp']+'}tab':
+                visible.append(' ')
+                positions.append(' ' * 8)
+            else:
+                inside = ''.join(child.itertext())
+                visible.append(inside)
+                positions.append(inside)
+            visible.append(child.tail or '')
+            positions.append(child.tail or '')
+    return ''.join(visible), ''.join(positions)
+
 def check_native(path, manifest):
     wanted={p['paragraph_id']:p['text'] for b in manifest['blocks'] for p in b['paras'] if p['role']=='choice'}
     errors=[];seen=set();orphans=[]
@@ -46,12 +64,12 @@ def check_native(path, manifest):
             for p in E.fromstring(z.read(name)):
                 pid=p.get('id')
                 if pid not in wanted:continue
-                seen.add(pid);text=''.join(''.join(t.itertext()) for t in p.findall('./hp:run/hp:t',NS))
+                seen.add(pid);text, positions=choice_text(p)
                 if text!=wanted[pid]:errors.append(f'{pid}: stale choice manifest')
                 lines=p.findall('./hp:linesegarray/hp:lineseg',NS)
                 if not lines:errors.append(f'{pid}: native line layout missing')
                 elif len(lines)>1:
-                    tail=utf16_tail(text,int(lines[-1].get('textpos')))
+                    tail=utf16_tail(positions,int(lines[-1].get('textpos')))
                     if one_hangul_tail(tail):orphans.append({'paragraph_id':pid,'tail':tail,'text':text})
     if seen!=set(wanted):errors.append('Missing choice paragraphs')
     if orphans:errors.append(f'{len(orphans)} choices leave one Hangul character on final line')

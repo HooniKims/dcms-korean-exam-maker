@@ -27,6 +27,26 @@ class ComponentTests(unittest.TestCase):
         text=''.join(b.itertext())
         self.assertIn('<보 기>',text);self.assertIn('새 보기 내용',text)
 
+    def test_example_title_and_body_use_regular_10pt_dotum(self):
+        asset = E.parse(str(self.c.assets / 'example.xml')).getroot()
+        built = self.c.table('example', ['첫 문단', '둘째 문단', '셋째 문단'])
+        for table, header in ((asset, self.c.source), (built, self.header)):
+            cells = table.findall('hp:tr/hp:tc', NS)
+            title = cells[1]
+            self.assertEqual(title.find('.//hp:t', NS).text, '<보 기>')
+            for cell in (title, cells[-1]):
+                runs = cell.findall('.//hp:run', NS)
+                self.assertTrue(runs)
+                for run in runs:
+                    rid = run.get('charPrIDRef')
+                    fmt = header.find(f'.//hh:charPr[@id="{rid}"]', NS)
+                    self.assertEqual(fmt.get('height'), '1000')
+                    self.assertIsNone(fmt.find(HH + 'bold'))
+                    for lang, fid in fmt.find(HH + 'fontRef').attrib.items():
+                        face = header.find(
+                            f'.//hh:fontface[@lang="{lang.upper()}"]/hh:font[@id="{fid}"]', NS)
+                        self.assertEqual(face.get('face'), '돋움')
+
     def test_condition_bullet_only_bold(self):
         b=self.c.table('condition',['- 새 조건 한 문장.','- 다른 조건.'])
         ps=b.findall('.//hp:subList/hp:p',NS)

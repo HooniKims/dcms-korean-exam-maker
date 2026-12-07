@@ -11,6 +11,13 @@ def paragraph(text,starts,objects=False):
     return p
 
 class ScoreWrappingTests(unittest.TestCase):
+    def test_exactly_one_ordinary_space_before_inline_score(self):
+        self.assertEqual(paragraph_errors(paragraph('질문은? (3점)',[0])),[])
+        for gap in ('','  ','\t','\u00a0','\n'):
+            with self.subTest(gap=repr(gap)):
+                self.assertIn('Inline score must have exactly one ordinary preceding space',
+                              paragraph_errors(paragraph('질문은?'+gap+'(3점)',[0])))
+
     def test_inline_and_split_with_tab_and_anchored_objects(self):
         for objects in (False,True):
             p=paragraph('질문은? (3점)',[0],objects);self.assertEqual(paragraph_errors(p),[])
